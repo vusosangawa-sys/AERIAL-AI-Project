@@ -107,8 +107,8 @@ class AerialResponse:
 
 
     def normalize_question(self, text):
-        text = re.sub(r"[^\\w\\s]", "", text.lower().strip())
-        text = re.sub(r"\\s+", " ", text)
+        text = re.sub(r"[^\w\s]", "", text.lower().strip())
+        text = re.sub(r"\s+", " ", text)
 
         corrections = {
             "importent": "important",
@@ -166,6 +166,18 @@ class AerialResponse:
                 "strength": "Can detect nearby objects quickly.",
                 "limitation": "Sunlight and target reflectivity can affect readings."
             },
+            "distance_sensor": {
+                "definition": "Detects the distance between a sensor and an object.",
+                "method": "Uses technologies such as ultrasonic or infrared measurement.",
+                "strength": "Provides distance information for navigation and obstacle detection.",
+                "limitation": "Accuracy depends on the sensing technology and environment."
+            },
+            "motion_sensor": {
+                "definition": "Detects movement or changes in an object's position.",
+                "method": "Uses technologies such as infrared or microwave detection.",
+                "strength": "Helps robots detect movement in their surroundings.",
+                "limitation": "Detection range and accuracy depend on sensor type and conditions."
+            },
             "dc_motor": {
                 "definition": "Converts electrical energy into continuous rotational movement.",
                 "method": "Uses electrical current and magnetic forces to produce rotation.",
@@ -195,6 +207,8 @@ class AerialResponse:
         aliases = {
             "ultrasonic_sensor": ["ultrasonic sensor", "ultrasonic sensors"],
             "infrared_sensor": ["infrared sensor", "infrared sensors"],
+            "distance_sensor": ["distance sensor", "distance sensors", "distance"],
+            "motion_sensor": ["motion sensor", "motion sensors"],
             "dc_motor": ["dc motor", "dc motors"],
             "servo_motor": ["servo motor", "servo motors"],
             "stepper_motor": ["stepper motor", "stepper motors"],
@@ -205,7 +219,7 @@ class AerialResponse:
 
         for item, names in aliases.items():
             for name in names:
-                match = re.search(r"\\b" + re.escape(name) + r"\\b", text)
+                match = re.search(r"\b" + re.escape(name) + r"\b", text)
 
                 if match:
                     found.append((match.start(), item))
@@ -224,14 +238,14 @@ class AerialResponse:
         for item in (first, second):
             details = comparison_items[item]
             answer.append(
-                f"{item.replace('_', ' ').capitalize()}:\\n"
-                f"Definition: {details['definition']}\\n"
-                f"Method: {details['method']}\\n"
-                f"Strength: {details['strength']}\\n"
+                f"{item.replace('_', ' ').capitalize()}:\n"
+                f"Definition: {details['definition']}\n"
+                f"Method: {details['method']}\n"
+                f"Strength: {details['strength']}\n"
                 f"Limitation: {details['limitation']}"
             )
 
-        return "\\n\\n".join(answer)
+        return "\n\n".join(answer)
 
     def generate(self, question_type, reference, topic, question_text=""):
 
