@@ -192,7 +192,33 @@ class TestAerialConversation(unittest.TestCase):
         )
 
         self.assertIn("sensors", reply.lower())
+    def test_singular_pronoun_uses_most_recent_reference(self):
+        result = self.aerial.reference_engine.analyze(
+            "How does it work?",
+            ["sensors", "motors"]
+        )
 
+        self.assertEqual(result["status"], "resolved")
+        self.assertEqual(result["reference"], "motors")
+
+    def test_topic_switch_clears_old_references(self):
+        self.aerial.respond(
+            "What sensors and motors does a robot need?"
+        )
+
+        self.aerial.respond(
+            "Teach me Python programming"
+        )
+
+        self.assertEqual(
+            self.aerial.context.current_topic,
+            "programming"
+        )
+
+        self.assertEqual(
+            self.aerial.context.get_references(),
+            []
+        )
 if __name__ == "__main__":
     unittest.main()
 

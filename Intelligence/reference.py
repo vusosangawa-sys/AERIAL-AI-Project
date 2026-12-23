@@ -62,10 +62,12 @@ class AerialReference:
                 "frame", "body", "robot frame",
                 "robot chassis"
             ],
+
             "software": [
-                "software", "program", "programming",
-                "python", "code", "coding"
+                "software", "computer software",
+                "application software", "system software"
             ],
+
             "actuators": [
                 "actuator", "actuators"
             ],
@@ -247,8 +249,8 @@ class AerialReference:
 
         if has_singular:
 
-            if len(active_references) == 1:
-                reference = active_references[0]
+            if active_references:
+                reference = active_references[-1]
                 self.last_reference = reference
 
                 return {
@@ -257,24 +259,11 @@ class AerialReference:
                     "candidates": [reference]
                 }
 
-            if (
-                self.last_reference
-                and (
-                    not active_references
-                    or self.last_reference in active_references
-                )
-            ):
+            if self.last_reference:
                 return {
                     "status": "resolved",
                     "reference": self.last_reference,
                     "candidates": [self.last_reference]
-                }
-
-            if len(active_references) > 1:
-                return {
-                    "status": "ambiguous",
-                    "reference": None,
-                    "candidates": list(active_references)
                 }
         if has_plural and len(active_references) == 1:
             reference = active_references[0]

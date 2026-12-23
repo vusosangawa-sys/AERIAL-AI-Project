@@ -409,8 +409,12 @@ class AerialConversation:
         detected_topic = self.detect_topic(text)
 
         if detected_topic:
-            self.context.set_topic(detected_topic)
+            if self.context.current_topic != detected_topic:
+                self.reference_engine.clear()
+                self.last_reference_group.clear()
+                self.last_specific_reference = None
 
+            self.context.set_topic(detected_topic)
         topic = self.context.current_topic
 
         previous_references = self.context.get_references()

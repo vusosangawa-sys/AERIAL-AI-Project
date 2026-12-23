@@ -30,8 +30,13 @@ class AerialContext:
         self.updated_at = entry["time"]
 
     def set_topic(self, topic):
-        self.current_topic = topic
 
+        if self.current_topic != topic:
+            self.last_reference = None
+            self.active_references.clear()
+            self.clear_pending_clarification()
+
+        self.current_topic = topic
     def set_intent(self, intent):
         self.last_intent = intent
 
