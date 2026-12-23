@@ -1,0 +1,25 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Personal memory
+Universal_Memory/memory.json
+
+# Local backups
+Backups/
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+credentials*
+
+# Virtual environments
+venv/
+.venv/
